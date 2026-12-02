@@ -111,7 +111,7 @@ jobs:
 
   pack-packages:
     name: Pack Packages
-    runs-on: macos-latest
+    runs-on: xcode-27
     needs: [build-test, sample-builds]
     steps:
       - uses: actions/checkout@v4
@@ -120,7 +120,7 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      # The net11 iOS/Mac Catalyst targets need the iOS 27 SDK. Picks the newest non-beta Xcode 27; fails if there is none.
+      # The net11 iOS/Mac Catalyst targets need the iOS 27.2 SDK; the xcode-27 image defaults to Xcode 27.1, so pick the newest non-beta 27.x.
       - name: Select Xcode 27
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | grep -vi beta | sort -V | tail -n 1)"
 
