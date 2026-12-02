@@ -45,7 +45,10 @@ permissions:
   contents: read
 
 env:
-  DOTNET_VERSION: '10.0.x'
+  # The libraries target net10.0 and net11.0, so both SDKs are installed.
+  DOTNET_VERSION: |
+    10.0.x
+    11.0.x
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   PACKAGE_VERSION: 0.1.0-integration.${{ github.run_number }}
@@ -414,9 +417,11 @@ jobs:
           cat > MauiConsumer/MauiConsumer.csproj <<EOF
           <Project Sdk="Microsoft.NET.Sdk">
             <PropertyGroup>
-              <TargetFramework>net10.0-maccatalyst</TargetFramework>
+              <TargetFrameworks>net10.0-maccatalyst;net11.0-android;net11.0-ios</TargetFrameworks>
               <UseMaui>true</UseMaui>
-              <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+              <SupportedOSPlatformVersion Condition="\$([MSBuild]::GetTargetPlatformIdentifier('\$(TargetFramework)')) == 'maccatalyst'">26.0</SupportedOSPlatformVersion>
+              <SupportedOSPlatformVersion Condition="\$([MSBuild]::GetTargetPlatformIdentifier('\$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+              <SupportedOSPlatformVersion Condition="\$([MSBuild]::GetTargetPlatformIdentifier('\$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
               <SkipValidateMauiImplicitPackageReferences>true</SkipValidateMauiImplicitPackageReferences>
               <Nullable>enable</Nullable>
               <ImplicitUsings>enable</ImplicitUsings>
