@@ -64,9 +64,9 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      # net11.0-ios and net11.0-maccatalyst need the iOS 27 SDK; fail here, not in the build, when the image has no Xcode 27.
+      # The net11 iOS/Mac Catalyst targets need the iOS 27 SDK. Picks the newest non-beta Xcode 27; fails if there is none.
       - name: Select Xcode 27
-        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | sort -V | tail -n 1)"
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | grep -vi beta | sort -V | tail -n 1)"
 
       - name: Install MAUI workload
         run: dotnet workload install maui
@@ -385,9 +385,9 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      # net11.0-ios and net11.0-maccatalyst need the iOS 27 SDK; fail here, not in the build, when the image has no Xcode 27.
+      # The net11 iOS/Mac Catalyst targets need the iOS 27 SDK. Picks the newest non-beta Xcode 27; fails if there is none.
       - name: Select Xcode 27
-        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | sort -V | tail -n 1)"
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | grep -vi beta | sort -V | tail -n 1)"
 
       - name: Install MAUI workload
         run: dotnet workload install maui

@@ -11,7 +11,7 @@ The repository uses GitHub Actions for cross-platform validation, documentation 
 
 `.github/workflows/ci.yml` runs on pushes to `main` and `develop`, pull requests targeting `main`, and manual dispatch.
 
-Every workflow installs both the .NET 10 and .NET 11 SDKs: the portable libraries and their tests target `net10.0` and `net11.0`, and `ProTranslate.Maui` targets both versions for Android, iOS, Mac Catalyst and the plain framework.
+The CI, leak-test, package-integration and release workflows install both the .NET 10 and .NET 11 SDKs (the docs workflow needs only .NET 10): the portable libraries and their tests target `net10.0` and `net11.0`, and `ProTranslate.Maui` targets both versions for Android, iOS, Mac Catalyst and the plain framework.
 
 The `build-test` job runs on `ubuntu-latest`, `macos-latest`, and `windows-latest`:
 
