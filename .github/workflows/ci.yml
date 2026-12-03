@@ -84,7 +84,7 @@ jobs:
       matrix:
         include:
           - name: macOS Avalonia sample and MAUI adapter
-            os: macos-26
+            os: macos-latest
             script: |
               dotnet workload install maui
               dotnet build samples/ProTranslate.Avalonia.Sample/ProTranslate.Avalonia.Sample.csproj -c Release -p:ContinuousIntegrationBuild=true
